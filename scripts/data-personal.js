@@ -407,7 +407,7 @@ const personalProjects = [
     links: [
         { labelKey: "Github - sourceCode", url: "https://github.com/alejandro-robu/Factory-Simulator" },
     ],
-    video: "../assets/Personal Projects/FactoryUnreal/FactoryUnreal_Gameplay.png",
+    video: "../assets/Personal Projects/FactoryUnreal/FactoryUnreal_Gameplay.mp4",
     image: "../assets/Personal Projects/FactoryUnreal/FactoryUnreal_Cover.png",
     gallery: [
       "../assets/Personal Projects/FactoryUnreal/FactoryUnreal_1.png",

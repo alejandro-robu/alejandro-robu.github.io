@@ -21,31 +21,32 @@
   <body>
     <canvas id="network-bg" aria-hidden="true"></canvas>
 
-    <nav class="site-nav" aria-label="Main navigation">
+   <nav class="site-nav" aria-label="Main navigation">
+    <a href="#home" class="nav-logo" aria-label="Home">
+      <img src="assets/Logo.jpg" alt="" />
+    </a>
+
+    <div class="nav-links">
       <a href="#work" data-i18n="navWork">My Work & Experience</a>
       <a href="#about" data-i18n="navAbout">About Me</a>
       <a href="#skills" data-i18n="navSkills">Skills</a>
       <a href="#contact" data-i18n="navContact">Contact</a>
 
-      <div class="nav-actions" aria-label="Display controls">
-        <button
-          class="nav-button"
-          id="language-toggle"
-          type="button"
-          aria-label="Change language"
-        >
-          ES
-        </button>
-        <button
-          class="nav-button"
-          id="theme-toggle"
-          type="button"
-          aria-label="Toggle light and dark theme"
-        >
-          ☾
-        </button>
+      <div class="nav-actions-mobile" aria-label="Display controls">
+        <button class="nav-button" id="language-toggle-m" type="button" aria-label="Change language">ES</button>
+        <button class="nav-button" id="theme-toggle-m" type="button" aria-label="Toggle light and dark theme">☾</button>
       </div>
-    </nav>
+    </div>
+
+    <div class="nav-actions" aria-label="Display controls">
+      <button class="nav-button" id="language-toggle" type="button" aria-label="Change language">ES</button>
+      <button class="nav-button" id="theme-toggle" type="button" aria-label="Toggle light and dark theme">☾</button>
+    </div>
+
+    <button class="nav-hamburger" id="nav-hamburger" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
 
     <header class="hero" id="home">
       <div class="hero-media" aria-hidden="true">
@@ -94,8 +95,8 @@
     <main>
       <section id="work" class="section reveal">
         <div class="section-heading">
-          <p class="eyebrow" data-i18n="workEyebrow">Selected work</p>
-          <h2 data-i18n="workTitle">My Work and Experience</h2>
+          <p class="eyebrow" data-i18n="workEyebrow">Released & playable</p>
+          <h2 data-i18n="workTitle">Published Projects</h2>
         </div>
         <div class="projects-grid" id="team-grid" aria-live="polite"></div>
       </section>
@@ -108,7 +109,21 @@
           <h2 data-i18n="personalProjectTitle">Personal Projects</h2>
         </div>
 
-        <div class="projects-grid" id="personal-grid" aria-live="polite"></div>
+         <div class="carousel" id="personal-carousel">
+          <button class="carousel-arrow prev" type="button" aria-label="Previous projects">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+          <div class="carousel-viewport">
+            <div class="projects-grid carousel-track" id="personal-grid" aria-live="polite"></div>
+          </div>
+          <button class="carousel-arrow next" type="button" aria-label="Next projects">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+        </div>
       </section>
 
       <section id="experience" class="section compact reveal">

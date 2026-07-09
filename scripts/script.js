@@ -28,7 +28,9 @@ function setLanguage(lang) {
     const key = el.dataset.i18n;
     el.textContent = t(key);
   });
-  languageToggle.textContent = lang === "en" ? "ES" : "EN";
+  const langLabel = lang === "en" ? "ES" : "EN";
+  languageToggle.textContent = langLabel;
+  if (languageToggleM) languageToggleM.textContent = langLabel;
   renderProjects();
   if (activeProject) renderModal(activeProject);
 }
@@ -37,7 +39,9 @@ function setTheme(theme) {
   currentTheme = theme;
   localStorage.setItem("portfolio-theme", theme);
   root.dataset.theme = theme;
-  themeToggle.textContent = theme === "dark" ? "☾" : "☀";
+  const themeLabel = theme === "dark" ? "☾" : "☀";
+  themeToggle.textContent = themeLabel;
+  if (themeToggleM) themeToggleM.textContent = themeLabel;
   themeToggle.setAttribute(
     "aria-label",
     theme === "dark" ? "Switch to light theme" : "Switch to dark theme",
@@ -93,24 +97,158 @@ function renderProjects() {
     )
     .join("");
 
-  document.querySelectorAll(".project").forEach((card) => {
-    const open = () => {
-      const project =
-        teamProjects.find((p) => p.id === card.dataset.projectId) ||
-        personalProjects.find((p) => p.id === card.dataset.projectId);
+    [teamGrid, personalGrid].forEach((grid) => {
+      grid.addEventListener("click", (event) => {
+        if (grid.classList.contains("carousel-track") && grid.dataset.wasDragging === "true") {
+          grid.dataset.wasDragging = "false";
+          return;
+        }
+        const card = event.target.closest(".project");
+        if (!card) return;
+        const project =
+          teamProjects.find((p) => p.id === card.dataset.projectId) ||
+          personalProjects.find((p) => p.id === card.dataset.projectId);
+        if (project) openModal(project);
+      });
 
-      if (project) openModal(project);
-    };
-
-    card.addEventListener("click", open);
-
-    card.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
+      grid.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        const card = event.target.closest(".project");
+        if (!card) return;
         event.preventDefault();
-        open();
-      }
+        const project =
+          teamProjects.find((p) => p.id === card.dataset.projectId) ||
+          personalProjects.find((p) => p.id === card.dataset.projectId);
+        if (project) openModal(project);
+      });
     });
+
+    setupPersonalCarousel();
+
+}
+
+let carouselState = null;
+
+function setupPersonalCarousel() {
+  const carousel = document.getElementById("personal-carousel");
+  const track = document.getElementById("personal-grid");
+  if (!carousel || !track) return;
+
+  const prevBtn = carousel.querySelector(".carousel-arrow.prev");
+  const nextBtn = carousel.querySelector(".carousel-arrow.next");
+
+  const realCards = Array.from(track.children);
+  const total = realCards.length;
+  if (total === 0) return;
+
+  const getVisibleCount = () => {
+    if (window.matchMedia("(max-width: 640px)").matches) return 1;
+    if (window.matchMedia("(max-width: 900px)").matches) return 2;
+    return 3;
+  };
+
+  const cloneCount = getVisibleCount();
+  const startClones = realCards.slice(-cloneCount).map((c) => cloneCard(c));
+  const endClones = realCards.slice(0, cloneCount).map((c) => cloneCard(c));
+  startClones.forEach((clone) => track.insertBefore(clone, track.firstChild));
+  endClones.forEach((clone) => track.appendChild(clone));
+
+  let index = cloneCount;
+  let isDragging = false;
+  let startX = 0;
+  let dragOffset = 0;
+  let animating = false;
+
+  const stepSize = () => {
+    const first = track.children[0];
+    const style = getComputedStyle(track);
+    const gap = parseFloat(style.gap) || 0;
+    return first.getBoundingClientRect().width + gap;
+  };
+
+  const setTransform = (withTransition) => {
+    track.style.transition = withTransition
+      ? "transform 0.4s ease"
+      : "none";
+    track.style.transform = `translateX(${-index * stepSize() + dragOffset}px)`;
+  };
+
+  const goTo = (newIndex) => {
+    if (animating) return;
+    animating = true;
+    index = newIndex;
+    setTransform(true);
+  };
+
+  track.addEventListener("transitionend", () => {
+    animating = false;
+    if (index >= total + cloneCount) {
+      index = index - total;
+      setTransform(false);
+    } else if (index < cloneCount) {
+      index = index + total;
+      setTransform(false);
+    }
   });
+
+  prevBtn.addEventListener("click", () => goTo(index - 1));
+  nextBtn.addEventListener("click", () => goTo(index + 1));
+
+  const onPointerDown = (clientX) => {
+    if (animating) return;
+    isDragging = true;
+    startX = clientX;
+    dragOffset = 0;
+    track.classList.add("is-dragging");
+    setTransform(false);
+  };
+
+  const onPointerMove = (clientX) => {
+    if (!isDragging) return;
+    dragOffset = clientX - startX;
+    setTransform(false);
+  };
+
+  const onPointerUp = () => {
+    if (!isDragging) return;
+    const dragOffsetBeforeReset = dragOffset;
+    isDragging = false;
+    track.classList.remove("is-dragging");
+    const threshold = stepSize() * 0.2;
+    let moved = 0;
+    if (dragOffset < -threshold) moved = 1;
+    else if (dragOffset > threshold) moved = -1;
+    dragOffset = 0;
+    if (Math.abs(dragOffsetBeforeReset) > 5) track.dataset.wasDragging = "true";
+    if (moved !== 0) goTo(index + moved);
+    else setTransform(true);
+  };
+
+  track.addEventListener("mousedown", (e) => {
+    e.preventDefault();
+    onPointerDown(e.clientX);
+  });
+  window.addEventListener("mousemove", (e) => onPointerMove(e.clientX));
+  window.addEventListener("mouseup", onPointerUp);
+
+  track.addEventListener("touchstart", (e) => onPointerDown(e.touches[0].clientX), { passive: true });
+  track.addEventListener("touchmove", (e) => onPointerMove(e.touches[0].clientX), { passive: true });
+  track.addEventListener("touchend", onPointerUp);
+
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => setTransform(false), 150);
+  });
+
+  carouselState = { track };
+  setTransform(false);
+}
+
+function cloneCard(card) {
+  const clone = card.cloneNode(true);
+  clone.dataset.clone = "true";
+  return clone;
 }
 
 function renderVideo(project) {
@@ -394,13 +532,20 @@ function setupCanvas() {
   tick();
 }
 
-languageToggle.addEventListener("click", () => {
-  setLanguage(currentLang === "en" ? "es" : "en");
-});
+const languageToggleM = document.getElementById("language-toggle-m");
+const themeToggleM = document.getElementById("theme-toggle-m");
 
-themeToggle.addEventListener("click", () => {
+function toggleLanguage() {
+  setLanguage(currentLang === "en" ? "es" : "en");
+}
+function toggleTheme() {
   setTheme(currentTheme === "dark" ? "light" : "dark");
-});
+}
+
+languageToggle.addEventListener("click", toggleLanguage);
+themeToggle.addEventListener("click", toggleTheme);
+if (languageToggleM) languageToggleM.addEventListener("click", toggleLanguage);
+if (themeToggleM) themeToggleM.addEventListener("click", toggleTheme);
 
 closeModalButton.addEventListener("click", closeModal);
 modal.addEventListener("click", (event) => {
@@ -425,6 +570,32 @@ document.addEventListener("keydown", (event) => {
     closeLightbox();
   }
 });
+
+// ===== Menú hamburguesa =====
+const hamburger = document.getElementById("nav-hamburger");
+const navLinks = document.querySelector(".nav-links");
+
+if (hamburger && navLinks) {
+  const closeMenu = () => {
+    hamburger.classList.remove("is-open");
+    navLinks.classList.remove("is-open");
+    hamburger.setAttribute("aria-expanded", "false");
+  };
+
+  hamburger.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("is-open");
+    hamburger.classList.toggle("is-open", isOpen);
+    hamburger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", closeMenu);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeMenu();
+  });
+}
 
 setTheme(currentTheme);
 setLanguage(currentLang);
