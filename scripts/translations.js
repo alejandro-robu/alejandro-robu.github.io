@@ -1,14 +1,53 @@
 const translations = {
   en: {
+    navStudio: "Roblox",
+    heroStatus: "Open to work · Madrid · Remote · Relocation",
+    studioEyebrow: "Current role · Basket Entertainment",
+    studioIntro:
+      "My own Roblox studio, which I lead as Game Producer & Studio Lead for Basket Entertainment. As a one-person team in a fast-paced environment I own the whole cycle: concept, scope, Luau scripting, building, playtesting, publishing and live updates, scaled with parallel AI agents.",
+    statGames: "games launched in 4 weeks",
+    statVisits: "total visits",
+    statCcu: "peak concurrent players",
+    statSession: "average session",
+    statMembers: "community members",
+    badgePeak: "Peak 75 CCU",
+    badgeLive: "Live",
+    badgeNew: "Just launched",
+    badgeDev: "In development",
+    visitsLabel: "visits",
+    metaNew: "Co-op mining game",
+    metaDev: "Next release",
+    playRoblox: "Play on Roblox",
+    viewRoblox: "View on Roblox",
+    joinCommunity: "Glimmer Games Studios community on Roblox",
+    statsNote: "Stats as of December 2026.",
+    expBasketSub:
+      "Leading my own Roblox studio, Glimmer Games Studios · Remote · Nov 2026 - Present",
+    expBasket1:
+      "Launched 5 Roblox titles in 4 weeks as a one-person studio: 60K+ visits, a peak of 75 concurrent players and an 11-minute average session.",
+    expBasket2:
+      "Own production end to end: rapid prototyping, scope, release planning, playtesting, bug triage and live updates; coordinate freelance artists for thumbnails and assets.",
+    expBasket3: "Program gameplay, UI and game systems in Luau with Roblox Studio.",
+    expBasket4:
+      "Built an AI-assisted pipeline: parallel AI agents, Claude connected to Roblox Studio through MCP, custom Skills, external APIs and an Obsidian vault of documented examples.",
+    expBasketIntern:
+      "Previously: Roblox Developer, Accelerator Program (internship) · Aug 2026 - Oct 2026 · promoted to Studio Lead.",
+    skillsProduction: "Production & QA",
+    skProd1: "Rapid Prototyping",
+    skProd2: "Scope & Release Planning",
+    skProd3: "Live Updates",
+    skProd4: "Player Metrics (visits, CCU)",
+    skProd5: "Playtesting & Bug Triage",
     navWork: "My Work & Experience",
     navAbout: "About Me",
     navSkills: "Skills",
     navContact: "Contact",
     heroPlaceholder: "Hero video placeholder",
     heroEyebrow: "Portfolio",
-    heroSubtitle: "Game Programmer",
+    heroSubtitle:
+      "Game Producer & Developer",
     heroText:
-      "I create gameplay systems, immersive mechanics and interactive experiences.",
+      "I ship games people play: 5 Roblox titles in 4 weeks, 60K+ visits and 75 peak concurrent players.",
     heroProjects: "View Projects",
     heroCV: "Download CV",
     workEyebrow: "Released & playable",
@@ -32,7 +71,7 @@ const translations = {
     aboutTitle: "About Me",
     aboutIntro: "Hi there!",
     aboutText1:
-      "I am a Game Programmer and a graduate in Design and Development of Video Games and Virtual Environments from UDIT. Focused on gameplay programming, interactive mechanics and systems optimization with Unity, Unreal Engine 5, C# and C++. I am currently looking for opportunities in the video game industry.",
+      "I am a game producer and developer, and a graduate in Design and Development of Video Games and Virtual Environments from UDIT. I currently lead my own Roblox studio, Glimmer Games Studios, for Basket Entertainment, where I take games from idea to launch: planning, scripting in Luau, testing and running live updates. Before that I built multiplayer VR experiences for Meta Quest at Futura Vive, and projects in Unity and Unreal Engine 5 (C# / C++).",
     aboutText2:
       "I love taking on challenges, solving complex problems and bringing virtual worlds to life through responsive controls, polished systems and player-focused experiences. I live in Spain and I am fully open to working abroad to step out of my comfort zone and keep growing. Beyond the screen, I enjoy the countryside, the outdoors and spending time with my family and friends.",
     aboutOutro:
@@ -46,7 +85,7 @@ const translations = {
     contactEyebrow: "Contact",
     contactTitle: "Let’s build something playable",
     contactText:
-      "I am open to game programming roles, internships, collaborations and projects where I can keep growing as a developer.",
+      "I'm looking for a full-time role in game development where I can grow, settle in for the long term and add value from day one: production, programming (gameplay, VR, multiplayer), QA, localization and more. In Spain, abroad or remote.",
     contactEmail: "Send Email",
     footerText: "Turning code into fun.",
     modalOverview: "Overview",
@@ -72,15 +111,54 @@ const translations = {
     statusFinished: "Finished",
   },
   es: {
-    navWork: "Trabajos y experiencia",
+    navStudio: "Roblox",
+    heroStatus: "Disponible · Madrid · Remoto · Reubicación",
+    studioEyebrow: "Puesto actual · Basket Entertainment",
+    studioIntro:
+      "Mi propio estudio de Roblox, que dirijo como Game Producer y Studio Lead para Basket Entertainment. Como equipo de una sola persona, en un entorno muy rápido, me encargo de todo el ciclo: concepto, alcance, programación en Luau, construcción, playtesting, publicación y actualizaciones en vivo, apoyándome en agentes de IA en paralelo.",
+    statGames: "juegos lanzados en 4 semanas",
+    statVisits: "visitas totales",
+    statCcu: "jugadores simultáneos (pico)",
+    statSession: "sesión media",
+    statMembers: "miembros en la comunidad",
+    badgePeak: "Pico de 75 CCU",
+    badgeLive: "Publicado",
+    badgeNew: "Recién lanzado",
+    badgeDev: "En desarrollo",
+    visitsLabel: "visitas",
+    metaNew: "Juego cooperativo de minería",
+    metaDev: "Próximo lanzamiento",
+    playRoblox: "Jugar en Roblox",
+    viewRoblox: "Ver en Roblox",
+    joinCommunity: "Comunidad de Glimmer Games Studios en Roblox",
+    statsNote: "Datos de diciembre de 2026.",
+    expBasketSub:
+      "Dirigiendo mi propio estudio de Roblox, Glimmer Games Studios · Remoto · Nov 2026 - Actualidad",
+    expBasket1:
+      "Lancé 5 títulos de Roblox en 4 semanas como estudio de una sola persona: más de 60K visitas, un pico de 75 jugadores simultáneos y una sesión media de 11 minutos.",
+    expBasket2:
+      "Me encargo de toda la producción: prototipado rápido, alcance, planificación de lanzamientos, playtesting, gestión de bugs y actualizaciones en vivo; coordino artistas freelance para thumbnails y assets.",
+    expBasket3: "Programo gameplay, UI y sistemas de juego en Luau con Roblox Studio.",
+    expBasket4:
+      "Creé un pipeline asistido por IA: agentes de IA en paralelo, Claude conectado a Roblox Studio mediante MCP, Skills propias, APIs externas y un vault de Obsidian con ejemplos documentados.",
+    expBasketIntern:
+      "Antes: Roblox Developer, Accelerator Program (prácticas) · Ago 2026 - Oct 2026 · ascendido a Studio Lead.",
+    skillsProduction: "Producción y QA",
+    skProd1: "Prototipado rápido",
+    skProd2: "Alcance y planificación de lanzamientos",
+    skProd3: "Actualizaciones en vivo",
+    skProd4: "Métricas de jugadores (visitas, CCU)",
+    skProd5: "Playtesting y gestión de bugs",
+    navWork: "Proyectos y experiencia",
     navAbout: "Sobre mí",
     navSkills: "Habilidades",
     navContact: "Contacto",
     heroPlaceholder: "Placeholder de vídeo principal",
     heroEyebrow: "Portfolio",
-    heroSubtitle: "Programador de videojuegos",
+    heroSubtitle:
+      "Game Producer y desarrollador",
     heroText:
-      "Creo sistemas de gameplay, mecánicas inmersivas y experiencias interactivas.",
+      "Publico juegos que la gente juega: 5 títulos de Roblox en 4 semanas, más de 60K visitas y picos de 75 jugadores simultáneos.",
     heroProjects: "Ver proyectos",
     heroCV: "Descargar CV",
     workEyebrow: "Publicados y jugables",
@@ -104,7 +182,7 @@ const translations = {
     aboutTitle: "Sobre mí",
     aboutIntro: "¡Hola!",
     aboutText1:
-      "Soy programador de videojuegos, graduado en Diseño y Desarrollo de Videojuegos y Entornos Virtuales por UDIT. Centrado en programación de gameplay, mecánicas interactivas y optimización de sistemas con Unity, Unreal Engine 5, C# y C++. Actualmente busco oportunidades en la industria del videojuego.",
+      "Soy game producer y desarrollador, graduado en Diseño y Desarrollo de Videojuegos y Entornos Virtuales por UDIT. Actualmente dirijo mi propio estudio de Roblox, Glimmer Games Studios, para Basket Entertainment, donde llevo los juegos de la idea al lanzamiento: planificación, programación en Luau, testing y actualizaciones en vivo. Antes desarrollé experiencias VR multijugador para Meta Quest en Futura Vive, y proyectos en Unity y Unreal Engine 5 (C# / C++).",
     aboutText2:
       "Me encantan los retos, resolver problemas complejos y dar vida a mundos virtuales mediante controles responsivos, sistemas pulidos y experiencias centradas en el jugador. Vivo en España y estoy totalmente abierto a trabajar fuera para salir de mi zona de confort y seguir creciendo. Más allá de la pantalla, disfruto del campo, las actividades al aire libre y pasar tiempo con mi familia y amigos.",
     aboutOutro:
@@ -118,7 +196,7 @@ const translations = {
     contactEyebrow: "Contacto",
     contactTitle: "Construyamos algo jugable",
     contactText:
-      "Estoy abierto a puestos de programación de videojuegos, prácticas, colaboraciones y proyectos donde pueda seguir creciendo como desarrollador.",
+      "Busco un puesto a jornada completa en desarrollo de videojuegos donde pueda crecer, asentarme a largo plazo y aportar desde el primer día: producción, programación (gameplay, VR, multijugador), QA, localización y más. En España, en el extranjero o en remoto.",
     contactEmail: "Enviar email",
     footerText: "Convirtiendo código en diversión.",
     modalOverview: "Resumen",

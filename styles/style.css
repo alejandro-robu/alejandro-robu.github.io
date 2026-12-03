@@ -1357,3 +1357,199 @@ footer p {
     flex: 0 0 82%;
   }
 }
+/* ===== Roblox studio section (Glimmer Games Studios) ===== */
+.studio-intro {
+  max-width: 760px;
+  margin: -12px auto 28px;
+  text-align: center;
+  font-size: 1.05rem;
+}
+
+.studio-stats {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0 0 28px;
+  padding: 0;
+  list-style: none;
+}
+
+.studio-stats li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 18px 10px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  box-shadow: 0 2px 7px var(--shadow);
+  text-align: center;
+}
+
+.studio-stats strong {
+  color: var(--text-strong);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1;
+}
+
+.studio-stats span {
+  color: var(--text-muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.roblox-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.roblox-card {
+  display: flex;
+  flex-direction: column;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg-card);
+  box-shadow: 0 2px 7px var(--shadow);
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.roblox-card:hover,
+.roblox-card:focus-visible {
+  transform: translateY(-6px);
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--border));
+  box-shadow: 0 16px 36px var(--shadow);
+}
+
+.roblox-card.featured {
+  border-color: color-mix(in srgb, var(--accent-strong) 70%, var(--border));
+}
+
+.roblox-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background:
+    linear-gradient(135deg, var(--placeholder-a), var(--placeholder-b)),
+    radial-gradient(circle at 28% 30%, rgba(255,255,255,0.1), transparent 32%);
+}
+
+.roblox-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.roblox-card:hover .roblox-thumb img {
+  transform: scale(1.04);
+}
+
+.roblox-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.78);
+  color: #fff;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.roblox-badge.dev {
+  background: rgba(10, 10, 10, 0.55);
+  border: 1px dashed rgba(255, 255, 255, 0.5);
+}
+
+.roblox-card h3 {
+  margin: 0 0 4px;
+  color: var(--text-strong);
+  font-size: 1.15rem;
+}
+
+.roblox-meta {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+  font-size: 0.92rem;
+}
+
+.roblox-play {
+  margin-top: auto;
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--button-text);
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.roblox-card:hover .roblox-play {
+  background: var(--accent-strong);
+}
+
+.studio-note {
+  margin-top: 22px;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.studio-note a {
+  color: var(--text-strong);
+}
+
+.experience-card.wide {
+  grid-column: 1 / -1;
+}
+
+.experience-sub {
+  margin: -8px 0 14px;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.experience-card.wide .experience-sub:last-child {
+  margin: 16px 0 0;
+}
+
+@media (min-width: 901px) {
+  .nav-links a {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 900px) {
+  .studio-stats {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .roblox-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .studio-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .studio-stats li:last-child {
+    grid-column: 1 / -1;
+  }
+  .roblox-grid {
+    grid-template-columns: 1fr;
+  }
+}

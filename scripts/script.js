@@ -1,4 +1,5 @@
-let currentLang = localStorage.getItem("portfolio-lang") || "en";
+// Every new visit starts in English; a language switch only lasts for the current tab session.
+let currentLang = sessionStorage.getItem("portfolio-lang") || "en";
 let currentTheme = localStorage.getItem("portfolio-theme") || "dark";
 let activeProject = null;
 
@@ -22,7 +23,7 @@ function localize(value) {
 
 function setLanguage(lang) {
   currentLang = lang;
-  localStorage.setItem("portfolio-lang", lang);
+  sessionStorage.setItem("portfolio-lang", lang);
   root.lang = lang;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.dataset.i18n;
@@ -248,6 +249,8 @@ function setupPersonalCarousel() {
 function cloneCard(card) {
   const clone = card.cloneNode(true);
   clone.dataset.clone = "true";
+  clone.setAttribute("aria-hidden", "true");
+  clone.setAttribute("tabindex", "-1");
   return clone;
 }
 
